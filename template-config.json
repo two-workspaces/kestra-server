@@ -6,7 +6,7 @@
       "name": "Kestra",
       "build": {},
       "source": {
-        "image": "ghcr.io/two-workspaces/kestra-server:3a6ad43"
+        "image": "ghcr.io/two-workspaces/kestra-server:6ca623d"
       },
       "deploy": {
         "startCommand": null,
