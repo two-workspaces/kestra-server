@@ -48,11 +48,11 @@ tasks:
     script: print("Hello from Railway")
 ```
 
-New flows start with this example. Without the `taskRunner` lines a script task fails with an error about Docker. This also applies to examples you copy from Kestra's website. `containerImage` has no effect here, and tasks from the Docker plugin don't work.
+New flows start with a small example that has these lines. Use **Publish** in the menu next to **Save draft**: schedules and webhooks run only for published flows. Without the `taskRunner` lines a script task fails with an error about Docker. This also applies to examples you copy from Kestra's website. `containerImage` has no effect here, and tasks from the Docker plugin don't work.
 
 **Python packages.** `requests` and `kestra` are installed. For others, list them in the task, for example `dependencies: [pandas, kestra]`. Kestra installs them for that task and keeps them for the next run.
 
-**Webhooks.** Give a flow a [webhook trigger](https://kestra.io/docs/workflow-components/triggers/webhook-trigger) with a long random key. Its address is `https://your-domain/api/v1/main/executions/webhook/NAMESPACE/FLOW/KEY`. Whoever has the key can start the flow, so treat it like a password.
+**Webhooks.** Give a flow a [webhook trigger](https://kestra.io/docs/workflow-components/triggers/webhook-trigger) with a long random key. Its address is `https://your-domain/api/v1/main/executions/webhook/NAMESPACE/FLOW/KEY`. Whoever has the key can start the flow, so treat it like a password. While the service redeploys, for about one to two minutes, calls get an error, so have the sender retry.
 
 **Secrets.** Add a variable named `SECRET_` and a name, with the value in base64, such as `SECRET_API_TOKEN`. Flows read it as `{{ secret('API_TOKEN') }}`. To encode a value, run `printf '%s' 'the value' | base64 -w0`. A variable that starts with `ENV_` is readable as plain text: `ENV_REGION` becomes `{{ envs.region }}`.
 

@@ -100,8 +100,8 @@ if [ "$mem" -lt 1500 ]; then
 	heap=384 workers=8 cores=2
 elif [ "$mem" -lt 3000 ]; then
 	heap=768 workers=16 cores=2
-else
-	heap=1536 workers=32 cores=4
+else # Java keeps the heap it once needed, and Railway bills it, so more waits for JAVA_HEAP_MB
+	heap=768 workers=32 cores=4
 fi
 [ "$cpus" -ge "$cores" ] || cores=$cpus
 [[ ${WORKER_THREADS:-} =~ ^[1-9][0-9]{0,2}$ ]] && workers=$WORKER_THREADS
