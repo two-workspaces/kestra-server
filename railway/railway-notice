@@ -23,4 +23,4 @@ chmod 755 /tmp/railway-notice
 chmod 644 /tmp/railway-notice/index.html
 # env -i: this process needs none of the service's secrets.
 exec setpriv --reuid=nobody --regid=nogroup --clear-groups env -i PATH=/usr/bin:/bin \
-	python3 -I /usr/local/share/railway/railway-page.py "${PORT:-8080}" /tmp/railway-notice >/dev/null 2>&1
+	/usr/bin/python3 -I /usr/local/share/railway/railway-page.py "${PORT:-8080}" /tmp/railway-notice >/dev/null 2>&1

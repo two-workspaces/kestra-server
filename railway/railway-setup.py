@@ -1,4 +1,5 @@
-"""Steps for the Railway start script that are easier in Python. Run with `python3 -I`.
+"""Steps for the Railway start script that are easier in Python. Run with `/usr/bin/python3 -I`:
+the `python3` on the PATH is the one for flows.
   check   -> is Postgres there? 0 yes (prints the Kestra version that last used it, or "empty"),
              2 it refused the sign-in, 3 it doesn't answer
   config  -> writes Kestra's configuration from the service variables to the path given
@@ -73,11 +74,19 @@ def config(path):
             "encryption": {"secret-key": env("ENCRYPTION_KEY")},
             "repository": {"type": "postgres"},
             "queue": {"type": "postgres"},
+            # Kestra asks Postgres for work 40 times a second until a minute after the last task,
+            # and then twice a second. Slowing down sooner and further takes a third of the CPU an
+            # idle instance uses; the first task after a pause starts about a second later.
+            "jdbc": {"queues": {"poll-switch-interval": "5s", "max-poll-interval": "1s"}},
             "storage": {"type": "local", "local": {"base-path": "/data/storage"}},
-            "plugins": {"management": {"local-repository-path": "/data/plugins"}},
+            "plugins": {
+                "management": {"localRepositoryPath": "/data/plugins"},
+                # Saving a flow waits for the plugins it needs. The AI one is 330 MB.
+                "auto-install": {"save-timeout": "PT3M"},
+            },
             "tasks": {"tmp-dir": {"path": "/tmp/kestra-wd"}},
             "tutorial-flows": {"enabled": False},
-            "flow-template": FLOW_TEMPLATE,
+            "flowTemplate": FLOW_TEMPLATE,
             "anonymous-usage-report": {"enabled": reports},
             "ui-anonymous-usage-report": {"enabled": reports},
         },

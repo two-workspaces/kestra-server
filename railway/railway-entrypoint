@@ -6,7 +6,7 @@
 set -uo pipefail
 log() { echo "railway: $*"; }
 esc() { printf '%s' "$1" | sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g'; }
-setup() { python3 -I /usr/local/share/railway/railway-setup.py "$@" 2>&1; }
+setup() { /usr/bin/python3 -I /usr/local/share/railway/railway-setup.py "$@" 2>&1; }
 
 page=
 placeholder() { stop_page; NOTICE_PENDING=1 railway-notice "$@" & page=$!; }

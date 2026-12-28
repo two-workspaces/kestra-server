@@ -33,7 +33,7 @@ RUN set -eux; \
 
 COPY railway/ /usr/local/share/railway/
 COPY --chmod=0755 railway/railway-entrypoint railway/railway-notice /usr/local/bin/
-RUN bash -n /usr/local/bin/railway-entrypoint && python3 -I -m py_compile /usr/local/share/railway/*.py && rm -rf /usr/local/share/railway/__pycache__
+RUN bash -n /usr/local/bin/railway-entrypoint && /usr/bin/python3 -I -c 'import psycopg2' && /usr/bin/python3 -I -m py_compile /usr/local/share/railway/*.py && rm -rf /usr/local/share/railway/__pycache__
 
 ENV KESTRA_VERSION=2.1.2
 
