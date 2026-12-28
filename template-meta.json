@@ -4,5 +4,6 @@
   "description": "Workflow orchestration and job scheduler, an Airflow alternative in YAML",
   "category": "Automation",
   "image": "https://raw.githubusercontent.com/two-workspaces/kestra-server/main/icon.svg",
-  "id": "cef8257e-f040-44d4-94a0-9413447bd86c"
+  "id": "cef8257e-f040-44d4-94a0-9413447bd86c",
+  "published": true
 }
