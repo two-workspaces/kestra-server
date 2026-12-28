@@ -1,0 +1,139 @@
+{
+  "buckets": {},
+  "services": {
+    "c9ede70b-4e63-4dd6-a01f-46e1fe037247": {
+      "icon": "https://raw.githubusercontent.com/two-workspaces/kestra-server/main/icon.svg",
+      "name": "Kestra",
+      "build": {},
+      "source": {
+        "image": "ghcr.io/two-workspaces/kestra-server:3a6ad43"
+      },
+      "deploy": {
+        "startCommand": null,
+        "healthcheckPath": "/ping",
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10,
+        "requiredMountPath": "/data"
+      },
+      "volumeMounts": {
+        "a5166efa-d9d9-471f-b6a1-18e8dc9b052d": {
+          "mountPath": "/data"
+        }
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>:8080": {
+            "port": 8080
+          }
+        },
+        "tcpProxies": {}
+      },
+      "variables": {
+        "ADMIN_EMAIL": {
+          "defaultValue": "admin@example.com",
+          "description": "The email address you sign in with. Put your own here; it is only a name, nothing is sent to it.",
+          "isOptional": false
+        },
+        "ADMIN_PASSWORD": {
+          "defaultValue": "${{secret(24, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}Aa1",
+          "description": "Generated password you sign in with (12 or more characters, with a small letter, a capital and a digit). To change it, change it here and redeploy.",
+          "isOptional": false
+        },
+        "KESTRA_URL": {
+          "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "Address of Kestra, used for links in messages your flows send. With your own domain, put it here.",
+          "isOptional": false
+        },
+        "USAGE_REPORTS": {
+          "defaultValue": "false",
+          "description": "true sends anonymous usage numbers, and your sign-in email, to Kestra's makers. Kestra's own default is on; here it is off.",
+          "isOptional": false
+        },
+        "KESTRA_CONFIGURATION": {
+          "description": "Extra Kestra settings as YAML, as in its documentation. They win over the ones this template sets.",
+          "isOptional": true
+        },
+        "ENCRYPTION_KEY": {
+          "defaultValue": "${{secret(42, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}A=",
+          "description": "Generated key that encrypts secret inputs and outputs. Keep it: with a new one, stored ones can't be read.",
+          "isOptional": false
+        },
+        "DATABASE_URL": {
+          "defaultValue": "${{Postgres.DATABASE_URL}}",
+          "description": "Postgres on the private network; leave as is.",
+          "isOptional": false
+        },
+        "PORT": {
+          "defaultValue": "8080",
+          "description": "Port Kestra listens on; the public domain uses it. Leave as is.",
+          "isOptional": false
+        },
+        "RAILWAY_HEALTHCHECK_TIMEOUT_SEC": {
+          "defaultValue": "600",
+          "description": "Time for the first start to wait for Postgres and create the tables.",
+          "isOptional": false
+        },
+        "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+          "defaultValue": "90",
+          "description": "Running tasks get 60 seconds to finish before a redeploy; the rest is for shutting down.",
+          "isOptional": false
+        }
+      }
+    },
+    "81a9f4a0-9ac0-41f1-8002-b331c2f79c97": {
+      "icon": "https://devicons.railway.com/i/postgresql.svg",
+      "name": "Postgres",
+      "build": {},
+      "source": {
+        "image": "postgres:18.7-alpine"
+      },
+      "deploy": {
+        "requiredMountPath": "/var/lib/postgresql",
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10,
+        "startCommand": "/bin/sh -c 'm=$(cat /sys/fs/cgroup/memory.max 2>/dev/null); case \"$m\" in \"\"|max) m=8000000000;; esac; sb=$((m / 1048576 / 8)); [ $sb -gt 128 ] && sb=128; [ $sb -lt 32 ] && sb=32; exec docker-entrypoint.sh postgres -c shared_buffers=${sb}MB -c max_wal_size=256MB'"
+      },
+      "volumeMounts": {
+        "766f3940-04c0-4414-b24b-0df30af07875": {
+          "mountPath": "/var/lib/postgresql"
+        }
+      },
+      "networking": {
+        "serviceDomains": {},
+        "tcpProxies": {}
+      },
+      "variables": {
+        "POSTGRES_USER": {
+          "defaultValue": "kestra",
+          "description": "Database user; leave as is.",
+          "isOptional": false
+        },
+        "POSTGRES_PASSWORD": {
+          "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Generated database password. Set when the volume is empty; changing it here later doesn't change the database.",
+          "isOptional": false
+        },
+        "POSTGRES_DB": {
+          "defaultValue": "kestra",
+          "description": "Database name; leave as is.",
+          "isOptional": false
+        },
+        "PGDATA": {
+          "defaultValue": "/var/lib/postgresql/18/docker",
+          "description": "Data directory on the volume; leave as is.",
+          "isOptional": false
+        },
+        "DATABASE_URL": {
+          "defaultValue": "postgresql://${{POSTGRES_USER}}:${{POSTGRES_PASSWORD}}@${{RAILWAY_PRIVATE_DOMAIN}}:5432/${{POSTGRES_DB}}",
+          "description": "Connection URL on the private network; leave as is.",
+          "isOptional": false
+        },
+        "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+          "defaultValue": "60",
+          "description": "Time for Postgres to shut down cleanly.",
+          "isOptional": false
+        }
+      }
+    }
+  }
+}
