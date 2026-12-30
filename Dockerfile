@@ -5,7 +5,7 @@
 FROM node:26.15.1-bookworm-slim AS node
 
 # The full image is a 4.5 GB download, this one 0.3 GB.
-FROM kestra/kestra:v2.1.2-no-plugins
+FROM kestra/kestra:v2.1.3-no-plugins
 
 USER root
 
@@ -35,7 +35,7 @@ COPY railway/ /usr/local/share/railway/
 COPY --chmod=0755 railway/railway-entrypoint railway/railway-notice /usr/local/bin/
 RUN bash -n /usr/local/bin/railway-entrypoint && /usr/bin/python3 -I -c 'import psycopg2' && /usr/bin/python3 -I -m py_compile /usr/local/share/railway/*.py && rm -rf /usr/local/share/railway/__pycache__
 
-ENV KESTRA_VERSION=2.1.2
+ENV KESTRA_VERSION=2.1.3
 
 ENTRYPOINT ["tini", "--", "railway-entrypoint"]
 CMD []

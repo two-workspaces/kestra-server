@@ -1,11 +1,11 @@
 # Plugins every deploy starts with. Kestra downloads any other one by itself when a flow that
-# uses it is saved, and keeps it on the volume. Versions: the newest that Kestra 2.1.2 supports,
-# from https://api.kestra.io/v1/plugins/artifacts/core-compatibility/2.1.2/latest
+# uses it is saved, and keeps it on the volume. Versions: the newest that Kestra 2.1.3 supports,
+# from https://api.kestra.io/v1/plugins/artifacts/core-compatibility/2.1.3/latest
 io.kestra.plugin:plugin-script-shell:2.1.0
 io.kestra.plugin:plugin-script-python:2.1.0
 io.kestra.plugin:plugin-script-node:2.1.0
-io.kestra.plugin:plugin-jdbc-postgres:4.1.6
-io.kestra.plugin:plugin-jdbc-mysql:4.1.6
+io.kestra.plugin:plugin-jdbc-postgres:4.1.7
+io.kestra.plugin:plugin-jdbc-mysql:4.1.7
 io.kestra.plugin:plugin-serdes:2.3.16
 io.kestra.plugin:plugin-git:4.6.9
 io.kestra.plugin:plugin-minio:1.7.4
