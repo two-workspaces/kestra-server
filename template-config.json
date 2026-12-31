@@ -6,7 +6,7 @@
       "name": "Kestra",
       "build": {},
       "source": {
-        "image": "ghcr.io/two-workspaces/kestra-server:6ca623d"
+        "image": "ghcr.io/two-workspaces/kestra-server:9cb44f0"
       },
       "deploy": {
         "startCommand": "bash -c \"f=/usr/local/bin/railway-entrypoint; grep -q '^mark_scripts()' $f || sed -i '/sleep 1 &/i for d in /proc/[0-9]*; do [ $d = /proc/$pid ] || [ -O $d ] || echo 800 >$d/oom_score_adj; done 2>/dev/null' $f || exit 1; exec tini -- railway-entrypoint\"",

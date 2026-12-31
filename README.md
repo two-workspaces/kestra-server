@@ -2,7 +2,7 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/kestra-server?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=kestra-server)
 
-[Kestra](https://github.com/kestra-io/kestra) is an open-source platform for running workflows. You describe a flow in YAML, in the browser or through the API, and Kestra runs it on a schedule, on a webhook or by hand, with retries, logs and output files. This template runs the official image, pinned to release 2.1.2, with its own Postgres.
+[Kestra](https://github.com/kestra-io/kestra) is an open-source platform for running workflows. You describe a flow in YAML, in the browser or through the API, and Kestra runs it on a schedule, on a webhook or by hand, with retries, logs and output files. This template runs the official image, pinned to release 2.1.3, with its own Postgres.
 
 ## About Hosting Kestra
 
@@ -74,6 +74,8 @@ Any other [Kestra setting](https://kestra.io/docs/configuration) can go in `KEST
 **Keep the key.** Save a copy of `ENCRYPTION_KEY`. With a new one, stored secret inputs and outputs can't be read.
 
 **Backups.** Use [volume backups](https://docs.railway.com/volumes/backups) for both volumes. Take one before an update. Kestra can't go back to an older version once the database is upgraded.
+
+**Updating from 2.1.2 or older.** Do it soon: before 2.1.3, any service in the same Railway project could read the settings of running tasks, passwords included, from Kestra's management port without signing in. The port was never on the public address. If you run services there that you don't fully trust, also change the passwords and tokens your flows use. 2.1.3 fills in each expression only once, so an expression stored inside a variable, an HTTP header or a list you loop over needs `{{ render(vars.name) }}`. Webhook flows no longer see the caller's cookies.
 
 **Old executions stay until you delete them.** To clean up on a schedule, use the [Purge tasks](https://kestra.io/docs/administrator-guide/purge) in a flow.
 
